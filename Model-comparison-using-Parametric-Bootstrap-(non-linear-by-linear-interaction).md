@@ -15,11 +15,9 @@ The code uses a toy dataset that can be found under the following path:
     library(mgcv)
     library(visreg)
     library(plyr)
-    library(pbkrtest) # Create dataset that will hold p-values
- 
+    library(pbkrtest)
 
 ### Create dataset that will hold p-values
-
    gamm4_pval.m1 <- as.data.frame(matrix(NA, nrow = 165, ncol = 16))
    modelid="m1"
 
