@@ -75,7 +75,9 @@ PBmodcomp should only be used if your models are nested (the variables in the sm
 ***
    
 ## Model definition and comparison
-    
+
+In order to be able to run PBmodcomp using A Generalized Additive Mixed Model, we need to first call the model.matrix() function on a simple gam() in order to obtain the design matrix with the non-linear splines. Then we use this design matrix and lmer() to fit the model and at last we use PBmodcomp in the big and small model to compare them. 
+
     ### Define Covariates for model
     ################################################################################
     
