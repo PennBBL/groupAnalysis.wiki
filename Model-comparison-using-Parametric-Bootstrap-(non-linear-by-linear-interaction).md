@@ -1,1 +1,1 @@
-add
+This entry contains the necessary code to use the pbkrtest package for model comparison using Generalized Additive Mixed Effects Models in R. 
