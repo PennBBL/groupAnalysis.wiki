@@ -3,6 +3,16 @@ This entry contains the necessary code to use the pbkrtest package for model com
 The code uses a toy dataset that can be found under the following path:
  > /import/monstrum2/Users/angelgar/TOY
 
+The code is broken down into three main section:
+* Loading required packages
+* Cleaning Data
+* Model definition and comparison
+
+If working with a different dataset, you can skip the "Cleaning Data" section since it is specific to this TOY dataset. the current model compares a big model, and a small model. The big model contains a main linear effect for SPQ, a spline for age, and an interaction term of the linear SPQ term and the spline of age. The small model does not contain the interaction term and only has a linear term for SPQ and a non-linear term for age. 
+
+It is important to note that you do not need to add a linear effect in the formula for gam() if you are already specifying a linear by non-linear interaction effect using the "by = " option in the s() function. 
+
+
 ## Loading dataset and required libraries 
 
 ### Load required packages 
@@ -17,7 +27,7 @@ The code uses a toy dataset that can be found under the following path:
     data.analysis <- read.csv("TOY_CBF_DATA.csv")
     data.analysis <- data.analysis[, -1]
     
-## Data Cleaning Section: You can skip this if working with a different dataset 
+## Data Cleaning Section
     
 ### Define index of dependent variable
     ################################################################################
@@ -59,7 +69,7 @@ The code uses a toy dataset that can be found under the following path:
     data.analysis$dx_sex[which(data.analysis$sex == "male" & data.analysis$dx_diag == "TD")] <- 1
     
     
-## Model definition section
+## Model definition and comparison
     
 ### Define Covariates for model
     ################################################################################
