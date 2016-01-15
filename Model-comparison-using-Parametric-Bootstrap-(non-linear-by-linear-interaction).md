@@ -18,14 +18,11 @@ PBmodcomp should only be used if your models are nested (the variables in the sm
 
 ## Loading dataset and required libraries 
 
-### Load required packages 
+
     ################################################################################
     library(pbkrtest)
     library(lme4)
-    library(mgcv)
-    
-### Read Data
-
+    library(mccv)
     ################################################################################
     data.analysis <- read.csv("TOY_CBF_DATA.csv")
     data.analysis <- data.analysis[, -1]
@@ -34,14 +31,16 @@ PBmodcomp should only be used if your models are nested (the variables in the sm
  
 ## Data Cleaning Section
     
-### Define index of dependent variable
+    ### Define index of dependent variable
     ################################################################################
     i=19
     data.analysis <- data.analysis[!is.na(data.analysis$matedu), ]
     var.name      <- names(data.analysis)[i]
       
     
-### Getting rid of outliers, anyone that has a change above 3SD of the mean and anyone that doesn't have the two timepoints
+    ### Getting rid of outliers: 
+    ###anyone that has a change above 3SD of the mean
+    ###anyone that doesn't have the two timepoints
     ################################################################################
     temp.outlier      <- data.analysis[, c(1,2,i)]
     temp.outlier.wide <- reshape(direction="wide", temp.outlier, 
@@ -59,7 +58,7 @@ PBmodcomp should only be used if your models are nested (the variables in the sm
     }
       
       
-### Changing variable type
+    ### Changing variable type
     ################################################################################
     
     data.analysis$sex      <-ordered(as.character(data.analysis$sex), level=c("male", "female"))
@@ -77,7 +76,7 @@ PBmodcomp should only be used if your models are nested (the variables in the sm
    
 ## Model definition and comparison
     
-### Define Covariates for model
+    ### Define Covariates for model
     ################################################################################
     
     covariates=" ~ +sex +race +matedu +s(age) +s(age, by=Overall_SPQ_Bifactor_General) "
@@ -87,23 +86,23 @@ PBmodcomp should only be used if your models are nested (the variables in the sm
     m2   <- as.formula(paste(var.name, covariates2, sep=""))
     
     
-### Create design matrices for large and small models 
+    ### Create design matrices for large and small models 
     ################################################################################
     matrix.big  <- model.matrix(gam(m , data=data.analysis))
     matrix.base <- model.matrix(gam(m2 , data=data.analysis))
     
     
-### Create Random Effects and Dependent Variable Vectors 
+    ### Create Random Effects and Dependent Variable Vectors 
     ################################################################################
     ROI <- as.numeric(data.analysis$gm)
     fam.id<- as.factor(data.analysis$bblid)
     
-### Run the linear mixed effects model with the GAM design matrix 
+    ### Run the linear mixed effects model with the GAM design matrix 
     ################################################################################
     base.model <- lmer(ROI ~ -1 + matrix.base + (1|fam.id))
     big.model  <- lmer(ROI ~ -1 + matrix.big + (1|fam.id))
     
-### Model comparison using parametric bootstrap methods 
+    ### Model comparison using parametric bootstrap methods 
     ################################################################################
     pb.b <- PBmodcomp(big.model, base.model, nsim=500)
     pb.b
