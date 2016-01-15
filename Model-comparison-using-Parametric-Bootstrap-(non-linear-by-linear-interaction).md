@@ -3,7 +3,7 @@ This entry contains the necessary code to use the pbkrtest package for model com
 The code uses a toy dataset that can be found under the following path:
  > haha
 
-
+### Load required packages 
     ################################################################################
     library(psych)
     library(ggplot2)
@@ -17,26 +17,22 @@ The code uses a toy dataset that can be found under the following path:
     library(plyr)
     library(pbkrtest)
     
-    # Read Data
+### Read Data
+
     ################################################################################
     data.analysis <- read.csv("TOY_CBF_DATA.csv")
     data.analysis <- data.analysis[, -1]
     
-    # Create dataset that will hold p-values
-    ################################################################################
-    gamm4_pval.m1 <- as.data.frame(matrix(NA, nrow = 165, ncol = 16))
-    modelid="m1"
+## Data Cleaning Section: You can skip this if working with a different dataset 
     
-    
-    # Define index of dependent variable
+### Define index of dependent variable
     ################################################################################
     i=19
     data.analysis <- data.analysis[!is.na(data.analysis$matedu), ]
     var.name      <- names(data.analysis)[i]
       
     
-    # Getting rid of outliers, anyone that has a change above 3SD of the mean
-    # Getting rid of anyone that doesn't have the two timepoints
+### Getting rid of outliers, anyone that has a change above 3SD of the mean and anyone that doesn't have the two timepoints
     ################################################################################
     temp.outlier      <- data.analysis[, c(1,2,i)]
     temp.outlier.wide <- reshape(direction="wide", temp.outlier, 
@@ -54,13 +50,8 @@ The code uses a toy dataset that can be found under the following path:
     }
       
       
-    # Data Cleaning 
+### Changing variable type
     ################################################################################
-    
-    # Passing sex and diagnosis as ordered, doing further data cleaning
-    # Adjust day difference as 0 for t1
-    # Pass race as only white/other
-    # Female is higher here
     
     data.analysis$sex      <-ordered(as.character(data.analysis$sex), level=c("male", "female"))
     data.analysis$go2DaysFromGo1Scan <- as.numeric(as.character(data.analysis$go2DaysFromGo1Scan))
@@ -74,7 +65,9 @@ The code uses a toy dataset that can be found under the following path:
     data.analysis$dx_sex[which(data.analysis$sex == "male" & data.analysis$dx_diag == "TD")] <- 1
     
     
-    # Define Covariates for model
+## Model definition section
+    
+### Define Covariates for model
     ################################################################################
     
     covariates=" ~ F1_Disorganized +F2_Social_Anxiety +F3_Social_Negative +F4_Cognitive_Perceptual +F5_Paranoid +sex +race +matedu +s(age) +s(age, by=Overall_SPQ_Bifactor_General) "
@@ -84,23 +77,23 @@ The code uses a toy dataset that can be found under the following path:
     m2   <- as.formula(paste(var.name, covariates2, sep=""))
     
     
-    # Create design matrices for large and small models 
+### Create design matrices for large and small models 
     ################################################################################
     matrix.big  <- model.matrix(gam(m , data=data.analysis))
     matrix.base <- model.matrix(gam(m2 , data=data.analysis))
     
     
-    # Create Random Effects and Dependent Variable Vectors 
+### Create Random Effects and Dependent Variable Vectors 
     ################################################################################
     ROI <- as.numeric(data.analysis$gm)
     fam.id<- as.factor(data.analysis$bblid)
     
-    # Run the linear mixed effects model with the GAM design matrix 
+### Run the linear mixed effects model with the GAM design matrix 
     ################################################################################
     base.model <- lmer(ROI ~ -1 + matrix.base + (1|fam.id))
     big.model  <- lmer(ROI ~ -1 + matrix.big + (1|fam.id))
     
-    # Model comparison using parametric bootstrap methods 
+### Model comparison using parametric bootstrap methods 
     ################################################################################
     pb.b <- PBmodcomp(big.model, base.model, nsim=500)
     pb.b
