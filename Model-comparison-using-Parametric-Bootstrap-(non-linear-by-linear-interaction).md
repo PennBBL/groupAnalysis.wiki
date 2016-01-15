@@ -16,7 +16,7 @@ PBmodcomp should only be used if your models are nested (the variables in the sm
 ***
 
 
-# Loading dataset and required libraries 
+## Loading dataset and required libraries 
 
 ### Load required packages 
     ################################################################################
