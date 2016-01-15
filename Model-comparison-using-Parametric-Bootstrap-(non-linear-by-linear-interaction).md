@@ -5,17 +5,9 @@ The code uses a toy dataset that can be found under the following path:
 
 ### Load required packages 
     ################################################################################
-    library(psych)
-    library(ggplot2)
-    library(base)
-    library(reshape2)
-    library(gamm4)
-    library(stats)
-    library(knitr)
-    library(mgcv)
-    library(visreg)
-    library(plyr)
     library(pbkrtest)
+    library(lme4)
+    library(mgcv)
     
 ### Read Data
 
