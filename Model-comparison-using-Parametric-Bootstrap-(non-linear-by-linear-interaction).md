@@ -1,7 +1,7 @@
 This entry contains the necessary code to use the pbkrtest package for model comparison using Generalized Additive Mixed Effects Models in R.  
 
 The code uses a toy dataset that can be found under the following path:
- > /import/monstrum2/Users/angelgar/TOY
+ > /import/monstrum2/Users/angelgar/TOY/TOY_CBF_DATA.csv 
 
 The code is broken down into three main section:
 * Loading required packages
