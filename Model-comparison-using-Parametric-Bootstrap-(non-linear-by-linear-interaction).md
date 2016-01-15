@@ -29,7 +29,9 @@ PBmodcomp should only be used if your models are nested (the variables in the sm
     ################################################################################
     data.analysis <- read.csv("TOY_CBF_DATA.csv")
     data.analysis <- data.analysis[, -1]
-    
+
+***
+ 
 ## Data Cleaning Section
     
 ### Define index of dependent variable
@@ -71,7 +73,8 @@ PBmodcomp should only be used if your models are nested (the variables in the sm
     data.analysis$dx_sex=0
     data.analysis$dx_sex[which(data.analysis$sex == "male" & data.analysis$dx_diag == "TD")] <- 1
     
-    
+***
+   
 ## Model definition and comparison
     
 ### Define Covariates for model
