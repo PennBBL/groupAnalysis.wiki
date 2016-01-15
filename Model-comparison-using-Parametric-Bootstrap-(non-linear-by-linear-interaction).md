@@ -12,7 +12,7 @@ If working with a different dataset, you can skip the "Cleaning Data" section si
 
 It is important to note that you do not need to add a linear effect in the formula for gam() if you are already specifying a linear by non-linear interaction effect using the "by = " option in the s() function. In fact, if you add the linear effect, you will get an error from the gam function. 
 
-*PBmodcomp should only be used if your models are nested (the variables in the smaller model are a subset of the variables in the big model). *
+* PBmodcomp should only be used if your models are nested (the variables in the smaller model are a subset of the variables in the big model). *
 
 ## Loading dataset and required libraries 
 
