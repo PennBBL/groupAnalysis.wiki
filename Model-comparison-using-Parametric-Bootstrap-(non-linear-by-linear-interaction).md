@@ -74,8 +74,8 @@ It is important to note that you do not need to add a linear effect in the formu
 ### Define Covariates for model
     ################################################################################
     
-    covariates=" ~ F1_Disorganized +F2_Social_Anxiety +F3_Social_Negative +F4_Cognitive_Perceptual +F5_Paranoid +sex +race +matedu +s(age) +s(age, by=Overall_SPQ_Bifactor_General) "
-    covariates2=" ~ F1_Disorganized +F2_Social_Anxiety +F3_Social_Negative +F4_Cognitive_Perceptual +F5_Paranoid +Overall_SPQ_Bifactor_General +sex +race +matedu + s(age)"
+    covariates=" ~ +sex +race +matedu +s(age) +s(age, by=Overall_SPQ_Bifactor_General) "
+    covariates2=" ~ +sex +race +matedu + s(age) + +Overall_SPQ_Bifactor_General "
     
     m    <- as.formula(paste(var.name, covariates, sep=""))
     m2   <- as.formula(paste(var.name, covariates2, sep=""))
