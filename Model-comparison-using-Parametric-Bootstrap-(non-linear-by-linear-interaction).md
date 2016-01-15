@@ -3,6 +3,8 @@ This entry contains the necessary code to use the pbkrtest package for model com
 The code uses a toy dataset that can be found under the following path:
  > /import/monstrum2/Users/angelgar/TOY
 
+## Loading dataset and required libraries 
+
 ### Load required packages 
     ################################################################################
     library(pbkrtest)
