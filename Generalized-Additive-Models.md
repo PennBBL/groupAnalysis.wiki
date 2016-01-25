@@ -70,4 +70,20 @@ This is an example of fitting a fixed spline on the same data, notice the differ
     R-sq.(adj) =  0.998   Deviance explained = 99.8%
     GCV = 121.23  Scale est. = 106.68    n = 100
 
-### Fitting a categorical * non-linear interaction 
+### Fitting a categorical by non-linear interaction 
+
+You can fit a categorical by non-linear interaction in GAM just the say way you would in a regular linear regression, except that you need to pass your categorical value as an ordered variable. Please note that this method of fitting in gam only supports two groups. In the case with more than two groups this will break and you need to rely on a different model.
+
+If you pass the group as categorical variable, then gam will give you two individual splines and will not test for the interaction term but only for the significance of the two splines individually (i.e. you won't be able to tell if there's a significant group non-linear interaction, only that there is a non-linear trend in each group). 
+
+This is an example of how to fit these interactions:
+
+    set.seed(1)
+    x2 <- rnorm(100, 5, 2)
+    y1 <- 10*x2.2 + error
+    y2 <- (x2)^3 + error
+    x2 <- c(x2,x2)
+    y <- c(y1,y2)
+    category <- ordered(c(rep(1,100), rep(2,100)))
+    model2 <- gam(y ~ s(x2) + s(x2, by=category))
+    summary(model2)
