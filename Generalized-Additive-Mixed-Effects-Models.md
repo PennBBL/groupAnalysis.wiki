@@ -20,3 +20,28 @@ The visualization of the gamm4 models tend to be a little challenging, since som
 
 To make this clearer, this is the code used to plot some of these non-linear effects:
 
+    ### MODIFIED CODE FOR PLOT ###
+    plot.df = data.frame( age = rep(seq(min(data.analysis$age), max(data.analysis$age), length.out=115), nlevels(data.analysis$dx_group) ), dx_group=rep(levels(data.analysis$dx_group) , each=115) )
+    plot.df$race="white"
+    plot.df$matedu = mean(data.analysis$matedu)
+    plot.df$sex <- "male"
+    
+    plot.df = cbind(plot.df, as.data.frame(predict( gam1$gam, plot.df, se.fit = T)))
+    pred.gamm.plot = plot.df
+    pred.gamm.plot$group = pred.gamm.plot$dx_diag
+    pred.gamm.plot$se = pred.gamm.plot$se.fit
+    data.analysis$prediction <- as.vector(predict.gam(gam1$gam))
+    
+    #Create spaghetti plot 
+    p1 <- (ggplot(data=pred.gamm.plot, aes(x=age))   
+           + geom_line(data=data.analysis[which(data.analysis$sex == "male"), ], aes(x = age, 
+                                               y = prediction, 
+                                               group = bblid,
+                                               col=factor(dx_group)))
+           + geom_line(aes(y=fit, col=factor(dx_group)), size=1)
+           + geom_line(aes(y=fit+2*se, col=factor(dx_group)), linetype="dashed")
+           + geom_line(aes(y=fit-2*se, col=factor(dx_group)), linetype="dashed")
+           + ylab(var.name)
+           + ggtitle(paste("Estimated Value for",var.name,"Vs. Age"))
+           + ylim(min(data.analysis$prediction)*.9,max(data.analysis$prediction)*1.1))
+    p1    
