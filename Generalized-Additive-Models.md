@@ -17,5 +17,3 @@ The best way to learn about using GAMs is by example, so I will provide the rele
 
     model <- gam(y ~ x1 + s(x2, m=3))
     summary(model)
-
-> hey
