@@ -37,7 +37,8 @@ To make this clearer, this is the code used to plot some of these non-linear eff
     
     #Create spaghetti plot  using ggplot
     p1 <- (ggplot(data=pred.gamm.plot, aes(x=age))   
-           + geom_line(data=data.analysis[which(data.analysis$sex == "male"), ], aes(x = age, 
+           + geom_line(data=data.analysis[which(data.analysis$sex == "male"), ], 
+                                          aes(x = age, 
                                                y = prediction, 
                                                group = bblid,
                                                col=factor(dx_group)))
