@@ -1,4 +1,4 @@
-This entry addresses the use of Generalized Additive Models using gam() from the mgcv package in R. The tools shown in here  should only be used to analyze cross-sectional data, or datasets with no repeated measures. If you want to analyze a dataset containing repeated measures, please take a look at the entry for Generalized Additive Mixed Effects Models [here](https://github.com/PennBBL/groupAnalysis/wiki/Model-comparison-using-Parametric-Bootstrap). 
+This entry addresses the use of Generalized Additive Models using gam() from the mgcv package in R. The tools shown in here  should only be used to analyze cross-sectional data, or datasets with no repeated measures. If you want to analyze a dataset containing repeated measures, please take a look at the entry for Generalized Additive Mixed Effects Models. 
 
 The gam() function is useful since it allows for non-linear predictor modeling by the use of splines and can be a powerful tool when analyzing a dataset that is not linear, if you want to learn about how to address whether your dataset is linear, please take a look at the entry on testing non-linearity. 
 
@@ -88,3 +88,5 @@ This is an example of how to fit these interactions:
     category <- ordered(c(rep(1,100), rep(2,100)))
     model2 <- gam(y ~ s(x2) + s(x2, by=category))
     summary(model2)
+
+### Fitting a linear by non-linear interaction
