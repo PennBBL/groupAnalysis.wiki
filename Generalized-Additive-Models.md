@@ -4,7 +4,7 @@ The gam() function is useful since it allows for non-linear predictor modeling b
 
 The best way to learn about using GAMs is by example, so I will provide the relevant code for the different tools within GAM.
 
-# Create dummy data needed for this examples
+### Create dummy data needed for these examples
 
     set.seed(1)
     x1 <- rnorm(100, 20, 3)
