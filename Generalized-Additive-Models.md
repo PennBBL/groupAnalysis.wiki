@@ -13,7 +13,7 @@ The best way to learn about using GAMs is by example, so I will provide the rele
     error <- rnorm(100, 0, 10)
     y <- 3*x1 + 10*x2.2 + error
 
-### Specify the model:
+### Specifying the model:
 
     model <- gam(y ~ x1 + s(x2, m=3))
     summary(model)
@@ -69,3 +69,5 @@ This is an example of fitting a fixed spline on the same data, notice the differ
     
     R-sq.(adj) =  0.998   Deviance explained = 99.8%
     GCV = 121.23  Scale est. = 106.68    n = 100
+
+### Fitting a categorical * non-linear interaction 
