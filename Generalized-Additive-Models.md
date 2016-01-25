@@ -90,3 +90,7 @@ This is an example of how to fit these interactions:
     summary(model2)
 
 ### Fitting a linear by non-linear interaction
+
+In order to fit a linear by non-linear interaction, we need to rely on parametric bootstrap tests in order to obtain a valid p-value. An example on how to do this can be found on the Model Comparison wiki entry [here](https://github.com/PennBBL/groupAnalysis/wiki/Model-Comparison-Using-Parametric-Bootstrap). 
+
+You should not try to implement linear by non-linear interactions without using the pbkrtest package since the p-values from gam are not reliable in this case. 
