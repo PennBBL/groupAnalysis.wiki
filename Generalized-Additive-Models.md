@@ -39,3 +39,33 @@ The best way to learn about using GAMs is by example, so I will provide the rele
     
     R-sq.(adj) =  0.998   Deviance explained = 99.8%
     GCV = 107.82  Scale est. = 103.51    n = 100
+
+We can fit fixed or penalized splines using the fx argument in the s() function. The mechanism behind gam is to calculate different splines of your data and fit them at the same time to find which coefficients are significant, so the final product is the sum of several terms of the same variable (i.e. having x1 + (x1)^2 + (x1)^3 in a linear regression). 
+
+Penalized splines are the default here and tend to be more useful since they allow you to find the optimal number of needed terms in order to find the best overall fit for the data, giving you an overall spline with less degrees of freedom. Fixed splines will fit all the different terms generated and will be costly when it comes to the number of degrees of freedom. 
+
+This is an example of fitting a fixed spline on the same data, notice the difference in the degrees of freedom for the smooth terms:
+
+    summary(model)
+    
+    Family: gaussian 
+    Link function: identity 
+    
+    Formula:
+    y ~ x1 + s(x2, m = 3, fx = T)
+    
+    Parametric coefficients:
+                Estimate Std. Error t value Pr(>|t|)    
+    (Intercept) 300.1657     6.7852  44.239  < 2e-16 ***
+    x1            2.8795     0.3457   8.331 9.76e-13 ***
+    ---
+    Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+    Approximate significance of smooth terms:
+          edf Ref.df    F p-value    
+    s(x2)  10     10 4443  <2e-16 ***
+    ---
+    Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+    
+    R-sq.(adj) =  0.998   Deviance explained = 99.8%
+    GCV = 121.23  Scale est. = 106.68    n = 100
