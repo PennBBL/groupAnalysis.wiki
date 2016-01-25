@@ -8,3 +8,5 @@ The biggest difference between using the gam and gamm4 is that you have to speci
     covariates  <- " ~ sex +dx_group  +s(age, fx=T) + s(age, by=matedu, fx=T)"
     m    <- as.formula(paste(var.name, covariates, sep=""))
     gam1 <- gamm4(m, data=data.analysis, random = ~ (1|bblid))
+
+### Plotting gamm4 models using ggplot2 
