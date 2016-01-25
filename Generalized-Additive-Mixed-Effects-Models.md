@@ -14,4 +14,9 @@ The biggest difference between using the gam and gamm4 is that you have to speci
 The visualization of the gamm4 models tend to be a little challenging, since some of the functions that are commonly used in R to visualize a regression don't work correctly. However, the following code shows a relatively painless way of using ggplot to do this. In order to do this we need to do the following
 
 1.  Run your model in the data you want to analyze
-2.  Create a dummy dataset  
+2.  Create a dummy dataset with all variables constant except the one you want to analyze (if we want to see the non-linear effect of age over brain volume, we create a dataset with our possible range of age values)
+3.  Use the predict function on this dummy dataset
+4.  Plot the results of the predict function using ggplot
+
+To make this clearer, this is the code used to plot some of these non-linear effects:
+
