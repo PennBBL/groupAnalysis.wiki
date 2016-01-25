@@ -10,3 +10,8 @@ The biggest difference between using the gam and gamm4 is that you have to speci
     gam1 <- gamm4(m, data=data.analysis, random = ~ (1|bblid))
 
 ### Plotting gamm4 models using ggplot2 
+
+The visualization of the gamm4 models tend to be a little challenging, since some of the functions that are commonly used in R to visualize a regression don't work correctly. However, the following code shows a relatively painless way of using ggplot to do this. In order to do this we need to do the following
+
+1.  Run your model in the data you want to analyze
+2.  Create a dummy dataset  
