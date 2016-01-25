@@ -21,8 +21,9 @@ The visualization of the gamm4 models tend to be a little challenging, since som
 To make this clearer, this is the code used to plot some of these non-linear effects:
 
     ### Create dummy dataset
-    plot.df = data.frame( age = rep(seq(min(data.analysis$age), max(data.analysis$age), length.out=115), 
-              nlevels(data.analysis$dx_group) ), dx_group=rep(levels(data.analysis$dx_group) , each=115) )
+    plot.df = data.frame( age = rep(seq(min(data.analysis$age), max(data.analysis$age),
+                    length.out=115), nlevels(data.analysis$dx_group) ), 
+                    dx_group=rep(levels(data.analysis$dx_group) , each=115) )
     plot.df$race="white"
     plot.df$matedu = mean(data.analysis$matedu)
     plot.df$sex <- "male"
