@@ -17,3 +17,24 @@ The best way to learn about using GAMs is by example, so I will provide the rele
 
     model <- gam(y ~ x1 + s(x2, m=3))
     summary(model)
+    Family: gaussian 
+    Link function: identity 
+    
+    Formula:
+    y ~ x1 + s(x2, m = 3)
+    
+    Parametric coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+    (Intercept)  301.538      6.233  48.374  < 2e-16 ***
+    x1             2.809      0.317   8.861 4.16e-14 ***
+    ---
+    Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+    
+    Approximate significance of smooth terms:
+      edf Ref.df     F p-value    
+    s(x2)   2      2 22892  <2e-16 ***
+    ---
+    Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+    
+    R-sq.(adj) =  0.998   Deviance explained = 99.8%
+    GCV = 107.82  Scale est. = 103.51    n = 100
