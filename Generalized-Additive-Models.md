@@ -80,7 +80,8 @@ This is an example of how to fit these interactions:
 
     set.seed(1)
     x2 <- rnorm(100, 5, 2)
-    y1 <- 10*x2.2 + error
+    error <- rnorm(100,0,10)
+    y1 <- 10*(x2)^2 + error
     y2 <- (x2)^3 + error
     x2 <- c(x2,x2)
     y <- c(y1,y2)
