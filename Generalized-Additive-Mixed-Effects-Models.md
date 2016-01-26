@@ -34,8 +34,9 @@ The visualization of the gamm4 models tend to be a little challenging, since som
 To make this clearer, this is the code used to plot some of these non-linear effects:
 
     ### MODIFIED CODE FOR PLOT ###
-    plot.df = data.frame( age = rep(seq(min(data.analysis$age), max(data.analysis$age), length.out=115),
-             nlevels(data.analysis$dx_group) ), dx_group=rep(levels(data.analysis$dx_group) , each=115) )
+    plot.df = data.frame( age = rep(seq(min(data.analysis$age), max(data.analysis$age), 
+             length.out=115),nlevels(data.analysis$dx_group) ), 
+             dx_group=rep(levels(data.analysis$dx_group) , each=115) )
     plot.df = cbind(plot.df, as.data.frame(predict( gam1$gam, plot.df, se.fit = T)))
     pred.gamm.plot = plot.df
     pred.gamm.plot$group = pred.gamm.plot$dx_diag
