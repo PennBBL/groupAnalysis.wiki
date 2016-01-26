@@ -15,30 +15,30 @@ The best way to learn about using GAMs is by example, so I will provide the rele
 
 ### Specifying the model:
 
-    model <- gam(y ~ x1 + s(x2, m=3))
+    model <- gam(y ~ x1 + s(x2))
     summary(model)
     
     Family: gaussian 
     Link function: identity 
     
     Formula:
-    y ~ x1 + s(x2, m = 3)
+    y ~ x1 + s(x2)
     
     Parametric coefficients:
             Estimate Std. Error t value Pr(>|t|)    
-    (Intercept)  301.538      6.233  48.374  < 2e-16 ***
-    x1             2.809      0.317   8.861 4.16e-14 ***
+    (Intercept) 278.1947     8.1994  33.929  < 2e-16 ***
+    x1            3.0458     0.4002   7.611 2.43e-11 ***
     ---
     Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
     
     Approximate significance of smooth terms:
-      edf Ref.df     F p-value    
-    s(x2)   2      2 22892  <2e-16 ***
+            edf Ref.df    F p-value    
+    s(x2) 7.065  7.065 5790  <2e-16 ***
     ---
     Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
     
-    R-sq.(adj) =  0.998   Deviance explained = 99.8%
-    GCV = 107.82  Scale est. = 103.51    n = 100
+    R-sq.(adj) =  0.998   
+    lmer.REML = 763.07  Scale est. = 106.55    n = 100
 
 We can fit fixed or penalized splines using the fx argument in the s() function. The mechanism behind gam is to calculate different splines of your data and fit them at the same time to find which coefficients are significant, so the final product is the sum of several terms of the same variable (i.e. having x1 + (x1)^2 + (x1)^3 in a linear regression). 
 
