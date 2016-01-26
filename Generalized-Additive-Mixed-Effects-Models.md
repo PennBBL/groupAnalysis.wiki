@@ -35,9 +35,14 @@ To make this clearer, this is the code used to plot some of these non-linear eff
 
 ### Create dummy dataset
     plot.df = data.frame( age = rep(seq(min(data.analysis$age), max(data.analysis$age), 
-             length.out=115),nlevels(data.analysis$dx_group) ), 
-             dx_group=rep(levels(data.analysis$dx_group) , each=115) )
+             length.out=200),nlevels(data.analysis$dx_group) ), 
+             dx_group=rep(levels(data.analysis$dx_group) , each=200) )
 
+The model we have chosen only contains age and diagnosis as predictors, therefore we only need to declare those two variables in our dataset. We start by declaring an age variable by using the sequence function and ranging our values from the minimum to the maximum age. The argument length.out is put to your discretion, and will only determine the difference in age across each point in the sequence. We also also the rep function to repeat these age values twice (since there are two main diagnosis groups). We also declare a main diagnosis, so that we end up with the same 200 age values repeated twice for each diagnosis group marked as such.
+
+If you want to work with more variables, you can just declare them after this line (i.e. plot.df$sex <- "female"). Please be advised that if you include more than one categorical variable in your analysis, you might want to consider plotting the effects separately. For example, if we also included a sex by age non-linear interaction in this model, but we are still interested in visualizing the effects of diagnosis it might be a good idea to plot males and females separately. 
+
+It is important to note that you should only let the variables you want to plot variate, since you are trying to plot for the effect of these variables holding everything else constant. Therefore, if you are only interested to see the age effect, then all other used regressors should be either declared to be the mean, or one of the categories. 
 
 ### Use predict on the dummy dataset to obtain estimation and Standard Error
 
@@ -46,7 +51,9 @@ To make this clearer, this is the code used to plot some of these non-linear eff
     pred.gamm.plot$group = pred.gamm.plot$dx_diag
     pred.gamm.plot$se = pred.gamm.plot$se.fit
     data.analysis$prediction <- as.vector(predict.gam(gam1$gam))
-     
+    
+Once we have created a dummy dataset with ALL regressors, we can use the predict function to determine what would be the expected values. We can also obtain the standard error of the fit in order to be able to plot confidence intervals. 
+ 
 ### Use ggplot to plot the estimated values
     (ggplot(data=pred.gamm.plot, aes(x=age))   
            + geom_line(data=data.analysis, aes(x = age, 
@@ -59,3 +66,5 @@ To make this clearer, this is the code used to plot some of these non-linear eff
            + ylab(var.name)
            + ggtitle(paste("Estimated Value for",var.name,"Vs. Age"))
            + ylim(min(data.analysis$prediction)*.9,max(data.analysis$prediction)*1.1))
+
+In here, we are creating a spaghetti plot using the raw values as the background, however we can could change this if need  be to the predicted values of our regression (You can use predict on your real dataset). We chose 2 standard errors above and below the mean since this will reflect a 95% confidence interval.  
