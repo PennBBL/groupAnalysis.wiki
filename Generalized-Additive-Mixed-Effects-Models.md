@@ -7,6 +7,13 @@ The code uses a toy dataset that can be found under the following path:
 
 The biggest difference between using the gam and gamm4 is that you have to specify the random effects of the model by using the random argument in the gamm4 function. This is an example of the call 
 
+### Read Data
+
+    data.analysis <- read.csv("TOY_VOL_DATA.csv")
+    data.analysis <- data.analysis[, -1]
+    data.analysis <- data.analysis[union(which(data.analysis$dx_group == "CRCR"), which(data.analysis$dx_group == "TDTD")), ]
+
+### Declare model
 
     var.name <- "vol_wm"
     covariates  <- " ~ +dx_group  +s(age)"
