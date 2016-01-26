@@ -3,7 +3,7 @@ This entry addresses the analysis of repeated measures data (such as longitudina
 The implementation of gamm4 is virtually the same as the one for gam() so please go to the Generalized Additive Model entry if you want to learn more about it [here](https://github.com/PennBBL/groupAnalysis/wiki/Generalized-Additive-Models).
 
 The code uses a toy dataset that can be found under the following path:
- > /import/monstrum2/Users/angelgar/TOY/TOY_CBF_DATA.csv 
+ > /import/monstrum2/Users/angelgar/TOY/TOY_VOL_DATA.csv 
 
 The biggest difference between using the gam and gamm4 is that you have to specify the random effects of the model by using the random argument in the gamm4 function. This is an example of the call 
 
