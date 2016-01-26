@@ -6,3 +6,20 @@ We can use the exactRLRT() function from the RLRsim package in R, the package wi
 
 The mechanism behind gamm() and gamm4() is to fit the linear regressor as a fixed effect using a linear mixed effects model and the non-linear term will be fitted using the random effects, so if the variance of the random effects equal zero then there's no non-linearity in the fit. 
 
+The following code illustrates the implementation of the exactRLRT():
+
+### Create dummy dataset 
+    set.seed(1)
+    x2 <- rnorm(100, 5, 2)
+    x2.2 <- (x2)^2
+    error <- rnorm(100, 0, 20)
+    y <- 10*x2.2 + error
+
+
+## Fit Model
+    model <- gamm(y ~ s(x2))
+
+### Test using the exactRLRT Function
+    exactRLRT(model$lme, nsim=300)
+
+
