@@ -22,10 +22,11 @@ The following code illustrates the implementation of the exactRLRT():
 ### Test using the exactRLRT Function
     exactRLRT(model$lme, nsim=300)
     
-    	simulated finite sample distribution of RLRT.
+    simulated finite sample distribution of RLRT.
     	
-    	(p-value based on 10000 simulated values)
+    (p-value based on 10000 simulated values)
     
     data:  
     RLRT = 5.4561, p-value = 0.006
 
+In this case, we reject the null hypothesis in favor of the non-linearity of the model (which makes sense given that we have a quadratic regressor). 
