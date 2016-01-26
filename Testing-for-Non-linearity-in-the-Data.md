@@ -21,5 +21,11 @@ The following code illustrates the implementation of the exactRLRT():
 
 ### Test using the exactRLRT Function
     exactRLRT(model$lme, nsim=300)
-
+    
+    	simulated finite sample distribution of RLRT.
+    	
+    	(p-value based on 10000 simulated values)
+    
+    data:  
+    RLRT = 5.4561, p-value = 0.006
 
