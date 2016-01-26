@@ -5,7 +5,7 @@ The implementation of gamm4 is virtually the same as the one for gam() so please
 The biggest difference between using the gam and gamm4 is that you have to specify the random effects of the model by using the random argument in the gamm4 function. This is an example of the call 
 
     var.name <- "vol_wm"
-    covariates  <- " ~ sex +dx_group  +s(age, fx=T) + s(age, by=matedu, fx=T)"
+    covariates  <- " ~ sex +dx_group  +s(age)"
     m    <- as.formula(paste(var.name, covariates, sep=""))
     gam1 <- gamm4(m, data=data.analysis, random = ~ (1|bblid))
 
