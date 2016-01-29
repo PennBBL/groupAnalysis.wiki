@@ -98,18 +98,18 @@ For this section we will require the SPQ_VOL_TOY.csv dummy dataset. This first s
     gam.big <- gamm4(m.big, data=data.analysis, random = ~ (1|bblid))
     gam.smooth <- gamm4(m.big, data=data.analysis)
 
-##Get the design matrix and use the normalized data for age to run the small model
+### Get the design matrix and use the normalized data for age to run the small model
     big.matrix <- getME(gam.big$mer, "X")
     data.analysis$age <- big.matrix[, 2]
 
-#Run reduced model
+### Run reduced model
     gam.small <- gamm4(m.small, data=data.analysis, random = ~ (1|bblid))
     summary(gam.small$mer)
 
-##Sanity Check this is to make sure that the fitted effects structure the same, RLRT won't run without this 
+### Sanity Check this is to make sure that the fitted effects structure the same, RLRT won't run without this 
     small <- getME(gam.small$mer, "X")
     big <- getME(gam.big$mer, "X")
     any(small != big)
 
-#Run Exact RLRT
+### Run Exact RLRT
     exactRLRT(gam.smooth$mer, gam.big$mer, gam.small$mer)
