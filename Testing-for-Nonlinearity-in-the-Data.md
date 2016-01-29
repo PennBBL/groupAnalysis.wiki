@@ -30,3 +30,5 @@ The following code illustrates the implementation of the exactRLRT():
     RLRT = 5.4561, p-value = 0.006
 
 In this case, we reject the null hypothesis in favor of the non-linearity of the model (which makes sense given that we have a quadratic regressor). 
+
+#Testing for longitudinal Data
