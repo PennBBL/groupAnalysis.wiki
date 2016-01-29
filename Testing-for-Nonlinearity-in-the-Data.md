@@ -35,7 +35,7 @@ In this case, we reject the null hypothesis in favor of the non-linearity of the
 
 For this section we will require the SPQ_VOL_TOY.csv dummy dataset. This first section deals with loading and cleaning the data and can be skipped.
 
-###Loading and cleaning data. This section can be skipped
+## Loading and cleaning data. This section can be skipped
 
     # Read Data
     ################################################################################
@@ -86,7 +86,7 @@ For this section we will require the SPQ_VOL_TOY.csv dummy dataset. This first s
     data.analysis$dx_sex <- 0
     data.analysis$dx_sex[which(data.analysis$sex == "male" & data.analysis$dx_diag == "TD")] <- 1
 
-### Testing for Non-linearity in the data
+## Testing for Non-linearity in the data
 
 ### Define Formulas for the big and small models
     covariates  <- " ~ s(age)"
