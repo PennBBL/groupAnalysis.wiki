@@ -98,18 +98,22 @@ For this section we will require the SPQ_VOL_TOY.csv dummy dataset. This first s
     gam.big <- gamm4(m.big, data=data.analysis, random = ~ (1|bblid))
     gam.smooth <- gamm4(m.big, data=data.analysis)
 
-### Get the design matrix and use the normalized data for age to run the small model
+### Get the design matrix and copy the normalized data for age
     big.matrix <- getME(gam.big$mer, "X")
     data.analysis$age <- big.matrix[, 2]
+
+This step is necessary in order to be able to run the model. You need to unwrap the normalized fixed data for your variable of interest from the big model and pass this as a fixed effect in the reduced version. For example, in here I obtain the normalized values of age, and substitute them in my data frame. In this case, you need to call getME to obtain the fixed effect matrix and identify the column that corresponds to your variable of interest. 
 
 ### Run reduced model
     gam.small <- gamm4(m.small, data=data.analysis, random = ~ (1|bblid))
     summary(gam.small$mer)
 
-### Sanity Check this is to make sure that the fitted effects structure the same, RLRT won't run without this 
+### Sanity Check Step
     small <- getME(gam.small$mer, "X")
     big <- getME(gam.big$mer, "X")
     any(small != big)
+
+If you extracted the normalized data from the big model and used it to run the small model, then you should get a false here. If you get true, exactRLRT will fail. 
 
 ### Run Exact RLRT
     exactRLRT(gam.smooth$mer, gam.big$mer, gam.small$mer)
