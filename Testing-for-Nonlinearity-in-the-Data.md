@@ -87,3 +87,29 @@ For this section we will require the SPQ_VOL_TOY.csv dummy dataset. This first s
     data.analysis$dx_sex[which(data.analysis$sex == "male" & data.analysis$dx_diag == "TD")] <- 1
 
 ### Testing for Non-linearity in the data
+
+### Define Formulas for the big and small models
+    covariates  <- " ~ s(age)"
+    covariates.small <- "~ + age"
+    m.big    <- as.formula(paste(var.name, covariates, sep=""))
+    m.small <- as.formula(paste(var.name, covariates.small, sep=""))
+
+### Run full model and Model with only the random effects to be tested
+    gam.big <- gamm4(m.big, data=data.analysis, random = ~ (1|bblid))
+    gam.smooth <- gamm4(m.big, data=data.analysis)
+
+##Get the design matrix and use the normalized data for age to run the small model
+    big.matrix <- getME(gam.big$mer, "X")
+    data.analysis$age <- big.matrix[, 2]
+
+#Run reduced model
+    gam.small <- gamm4(m.small, data=data.analysis, random = ~ (1|bblid))
+    summary(gam.small$mer)
+
+##Sanity Check this is to make sure that the fitted effects structure the same, RLRT won't run without this 
+    small <- getME(gam.small$mer, "X")
+    big <- getME(gam.big$mer, "X")
+    any(small != big)
+
+#Run Exact RLRT
+    exactRLRT(gam.smooth$mer, gam.big$mer, gam.small$mer)
