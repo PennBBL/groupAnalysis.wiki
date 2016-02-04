@@ -11,5 +11,6 @@ This page gives you an overview about the different questions that can arouse re
 * Testing for non-linearity in the data
  * In cross-sectional data
  * In longitudinal data
-
+* Model comparison using parametric bootstrap
+ * Includes example testing for non-linear by linear interactions
 
