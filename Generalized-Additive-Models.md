@@ -52,7 +52,7 @@ This is an example of fitting a fixed spline on the same data, notice the differ
     Link function: identity 
     
     Formula:
-    y ~ x1 + s(x2, m = 3, fx = T)
+    y ~ x1 + s(x2, fx = T)
     
     Parametric coefficients:
                 Estimate Std. Error t value Pr(>|t|)    
