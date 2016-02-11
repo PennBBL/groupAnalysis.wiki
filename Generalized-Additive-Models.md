@@ -111,5 +111,12 @@ There's two different ways of plotting GAMs, we can use vis.gam or plot.gam. Her
 
 ### Using vis.gam()
 
-vis.gam(model)
+We start off by using vis.gam(). This function will create 3D surfaces of two regressors of your choice against the prediction. You can adjust which regressors you want to plot with the "view" argument within the function.
+
+    vis.gam(model, view=c("x1","x2")
+
+This is an example of the type of plots you can generate with vis.gam()
+
+![Example plot generated from vis.gam() ](http://r.789695.n4.nabble.com/file/n4689518/Result.jpg)
+
 plot.gam(model)
