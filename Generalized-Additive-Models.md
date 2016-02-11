@@ -128,3 +128,5 @@ The second way of plotting gam models is using plot.gam(). This function creates
 This is an example of the type of plots that can be generated using plot.gam
 
 ![Example for plot.gam ](http://ecology.msu.montana.edu/labdsv/R/labs/lab5/bere_gam1.gif)
+
+# Interpretation of Results
