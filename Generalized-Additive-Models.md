@@ -131,4 +131,4 @@ This is an example of the type of plots that can be generated using plot.gam
 
 # Reporting Results
 
-The parametric coefficients can be reported in a similar fashion to a linear regression.
+The parametric coefficients can be reported in a similar fashion to a linear regression.  (I need more info here, I am not entirely sure because this is not a conventional F-test of any sort).
