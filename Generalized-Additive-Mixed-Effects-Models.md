@@ -22,7 +22,7 @@ The biggest difference between using the gam and gamm4 is that you have to speci
 
 While this might seem like a weird and tedious way of declaring and constructing our formula, these lines can proof incredibly useful when running a regression across several dependent variables (i.e. ROI analysis). With this code, we could loop through each ROI save the name and declare a formula for each one. While this might seem counterproductive, just changing our dependent variable in the gamm4 function does not work and the function will break. 
 
-### Plotting gamm4 models using ggplot2 
+## Plotting gamm4 models using ggplot2 
 
 The visualization of the gamm4 models tend to be a little challenging, since some of the functions that are commonly used in R to visualize a regression don't work correctly. However, the following code shows a relatively painless way of using ggplot to do this. In order to do this we need to do the following
 
