@@ -119,4 +119,12 @@ This is an example of the type of plots you can generate with vis.gam()
 
 ![Example plot generated from vis.gam() ](http://r.789695.n4.nabble.com/file/n4689518/Result.jpg)
 
-plot.gam(model)
+### Using plot.gam(model)
+
+The second way of plotting gam models is using plot.gam(). This function creates 2D plots of the  smoothed regressors against the predictor. It will automatically create all plots once you call the function, and you will need to press enter several times to see them all. 
+
+    plot.gam(model)
+
+This is an example of the type of plots that can be generated using plot.gam
+
+![Example for plot.gam ](http://ecology.msu.montana.edu/labdsv/R/labs/lab5/bere_gam1.gif)
