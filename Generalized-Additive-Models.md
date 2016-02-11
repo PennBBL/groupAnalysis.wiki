@@ -94,3 +94,22 @@ This is an example of how to fit these interactions:
 In order to fit a linear by non-linear interaction, we need to rely on parametric bootstrap tests in order to obtain a valid p-value. An example on how to do this can be found on the Model Comparison wiki entry [here](https://github.com/PennBBL/groupAnalysis/wiki/Model-Comparison-Using-Parametric-Bootstrap). 
 
 You should not try to implement linear by non-linear interactions without using the pbkrtest package since the p-values from gam are not reliable in this case. 
+
+# Plotting GAMs
+
+There's two different ways of plotting GAMs, we can use vis.gam or plot.gam. Here are some example outputs:
+
+### Loading Data
+
+    set.seed(1)
+    x1 <- rnorm(100, 20, 3)
+    x2 <- rnorm(100, 5, 2)
+    x2.2 <- (x2)^2
+    error <- rnorm(100, 0, 10)
+    y <- 3*x1 + 10*x2.2 + error
+    model <- gam(y ~ x1 + s(x2))
+
+### Using vis.gam()
+
+vis.gam(model)
+plot.gam(model)
