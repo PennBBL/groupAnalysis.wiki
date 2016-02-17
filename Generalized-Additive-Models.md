@@ -131,4 +131,4 @@ This is an example of the type of plots that can be generated using plot.gam
 
 # Reporting Results
 
-The parametric coefficients can be reported in a similar fashion to a linear regression.  (I need more info here, I am not entirely sure because this is not a conventional F-test of any sort).
+The parametric coefficients can be reported in a similar fashion to a linear regression.  I haven't been able to find any documentation of a standard way to report the results. However, in the past we have reported the p-value of the smoothing splines. 
