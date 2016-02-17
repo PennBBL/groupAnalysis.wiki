@@ -8,8 +8,8 @@ This page gives you an overview about the different questions that can arouse re
 * Generalized Additive Mixed Model (for Longitudinal Data)
  * Implementation
  * Plotting
- * For interpretation please consult here
- * For interactions please consult here
+ * For interpretation please consult [here](https://github.com/PennBBL/groupAnalysis/wiki/Generalized-Additive-Models)
+ * For interactions please consult [here](https://github.com/PennBBL/groupAnalysis/wiki/Model-Comparison-Using-Parametric-Bootstrap)
 * Testing for non-linearity in the data
  * In cross-sectional data
  * In longitudinal data
