@@ -42,7 +42,7 @@ The model we have chosen only contains age and diagnosis as predictors, therefor
 
 If you want to work with more variables, you can just declare them after this line (i.e. plot.df$sex <- "female"). Please be advised that if you include more than one categorical variable in your analysis, you might want to consider plotting the effects separately. For example, if we also included a sex by age non-linear interaction in this model, but we are still interested in visualizing the effects of diagnosis it might be a good idea to plot males and females separately. 
 
-It is important to note that you should only let the variables you want to plot variate, since you are trying to plot for the effect of these variables holding everything else constant. Therefore, if you are only interested to see the age effect, then all other used regressors should be either declared to be the mean, or one of the categories. 
+It is important to note that you should only let the variables you want to plot vary, since you are trying to plot for the effect of these variables holding everything else constant. Therefore, if you are only interested to see the age effect, then all other used regressors should be either declared to be the mean, or one of the categories. 
 
 ### Use predict on the dummy dataset to obtain estimation and Standard Error
 
