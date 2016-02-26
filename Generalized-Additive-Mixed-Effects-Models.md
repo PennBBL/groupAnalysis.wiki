@@ -5,7 +5,7 @@ The implementation of gamm4 is virtually the same as the one for gam() so please
 The code uses a toy dataset that can be found under the following path:
  > /import/monstrum/exampleData/TOY/TOY_VOL_DATA.csv 
 
-The biggest difference between using the gam and gamm4 is that you have to specify the random effects of the model by using the random argument in the gamm4 function. This is an example of the call 
+The biggest difference between using gam and gamm4 is that you have to specify the random effects of the model by using the random argument in the gamm4 function. This is an example of the call 
 
 ### Read Data
 
