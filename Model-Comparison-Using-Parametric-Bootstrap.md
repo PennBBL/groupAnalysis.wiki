@@ -8,7 +8,7 @@ The code is broken down into three main section:
 * Cleaning Data
 * Model definition and comparison
 
-If working with a different dataset, you can skip the "Cleaning Data" section since it is specific to this TOY dataset. the current model compares a big model, and a small model. The big model contains a main linear effect for SPQ, a spline for age, and an interaction term of the linear SPQ term and the spline of age. The small model does not contain the interaction term and only has a linear term for SPQ and a non-linear term for age. 
+If working with a different dataset, you can skip the "Cleaning Data" section since it is specific to this TOY dataset. the current model compares a big model, and a small model. The big model contains a main linear effect for SPQ, a spline for age, and an interaction term of the linear SPQ term and the spline of age. The small model does not contain the interaction term and only has a linear term for SPQ and a non-linear term for age. This entry only addresses comparing models with fixed regression splines. 
 
 It is important to note that you do not need to add a linear effect in the formula for gam() if you are already specifying a linear by non-linear interaction effect using the "by = " option in the s() function. In fact, if you add the linear effect, you will get an error from the gam function. 
 
