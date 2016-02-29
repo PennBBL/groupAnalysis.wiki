@@ -1,8 +1,8 @@
-We can test for non-linearity in the data by using the restricted likelihood ratio test. The restricted likelihood ratio test uses simulated values from the finite sample distribution to test whether the variance of a random effect is 0. In terms of generalized additive models, we need to either use the gamm4() or gamm() from the mgcv package in order to test for non-linearity using the restricted likelihood ratio test. 
+We can test for non-linearity in the data by using the restricted likelihood ratio test. In order to do this, we use the exactRLRT() function from the RLRsim R package. This function provides a restricted likelihood ratio test using simulated values from the finite sample distribution to test for testing whether the variance of the random effect is zero. In this case, In terms of generalized additive models, we need to either use gamm4() or gamm() from the mgcv package in order to test for non-linearity using the restricted likelihood ratio test. 
 
 #Testing Cross-sectional Data
 
-We can use the exactRLRT() function from the RLRsim package in R, the package will give us a p-value whether or not we accept or reject the null. In this case, the null will be that the variance of the random effect is equal to zero (or linearity of the model). 
+For testing non-linearity in cross-sectional data, we can use exactRLRT(). In this case, the null will be that the variance of the random effect is equal to zero (or linearity of the model). 
 
 The mechanism behind gamm() and gamm4() is to fit the linear regressor as a fixed effect using a linear mixed effects model and the non-linear term will be fitted using the random effects, so if the variance of the random effects equal zero then there's no non-linearity in the fit. 
 
@@ -102,7 +102,7 @@ For this section we will require the SPQ_VOL_TOY.csv dummy dataset. This first s
     big.matrix <- getME(gam.big$mer, "X")
     data.analysis$age <- big.matrix[, 2]
 
-This step is necessary in order to be able to run the model. You need to unwrap the normalized fixed data for your variable of interest from the big model and pass this as a fixed effect in the reduced version. For example, in here I obtain the normalized values of age, and substitute them in my data frame. In this case, you need to call getME to obtain the fixed effect matrix and identify the column that corresponds to your variable of interest. 
+This step is necessary in order to be able to run the model. You need to unwrap the normalized fixed data for your variable of interest from the big model and pass this as a fixed effect in the reduced version. In this case, you need to call getME to obtain the fixed effect matrix and identify the column that corresponds to your variable of interest. 
 
 ### Run reduced model
     gam.small <- gamm4(m.small, data=data.analysis, random = ~ (1|bblid))
