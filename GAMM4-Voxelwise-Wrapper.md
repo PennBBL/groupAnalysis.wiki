@@ -72,3 +72,9 @@ To expand on the last command, this is the command required to submit to the gri
 You must also edit v_mem and s_vmem based on the amount of memory you need for your analysis. The flags after the call to the script are all passed to the script and you should reference to the help menu from the script. 
 
 ### Output
+
+The script outputs a first level folder that is named in the following way: n{number of observations}_{name of paths}_{inclusion criterion}_smooth{smoothing number}. For the example call the first level directory is called n230_asl.paths_categorical.include_smooth0. 
+
+Inside the first level directory you will find a CSV with the paths that were used to create the 4d image. A list of subject ids for cross-reference. You will also include the 4d image and the mask used for the analysis. Inside this first level directory there will be a logs directory as well as a second directory named using the type of model you are running and the actual formula for the model. For example for the following call our directory is called "n230gamm_Cov_dx_sex_sage_sagebysex_Random_1bblid".
+
+Inside this second level directory you will find p-maps, t-maps, and z-maps for all covariates named accordingly, as well as a logs text file with all the arguments that were passed to the script. 
