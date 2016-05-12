@@ -6,32 +6,43 @@ This wiki expands on the use of the gamm4 voxelwise wrapper. This script is able
 
 The script requires the following flags in order to run. You must include all of them in order to run the script
 
-**-c COVARIATES, --covariates=COVARIATES**
-* Full path to RDS covariate file.  Please include bblid and scanid in this file as a column each
+Options:
+	-c COVARIATES, --covariates=COVARIATES
+		Full path to RDS covariate file.  
+              Please include bblid and scanid in this file as a column each
 
-**-i INPUT, --input=INPUT**
-*		Full path to directory with input images
+	-o OUTPUT, --output=OUTPUT
+		Full path to output directory
 
-**-o OUTPUT, --output=OUTPUT**
-*		Full path to output directory
+	-p IMAGEPATHS, --imagepaths=IMAGEPATHS
+		Name of the variable in the covariate file that contains the path to the images to be analyzed
 
-**-s OUTSUBFOLDER, --outsubfolder=OUTSUBFOLDER**
-*		Name of subfolder to be created within output directory
+	-m MASK, --mask=MASK
+		Name of mask to be used. Should be located on the input directory
 
-**-a IMAGENAME, --imagename=IMAGENAME**
-*		Name of the image to analyzed (should be located inside input directory)
+	-s SMOOTHING, --smoothing=SMOOTHING
+		The smoothing required for the fourd image. Default is NA
 
-**-d IMAGEIDS, --imageids=IMAGEIDS**
-* Name of list of scanids in same order as the images and data. If this is not in the same order then the script will fail. Should be located on the input directory
+	-i INCLUSION, --inclusion=INCLUSION
+		Inclusion variable on dataset. By default 1 should mean include
 
-**-m MASK, --mask=MASK**
-* Name of mask to be used. Should be located on the input directory
+	-u SUBJID, --subjId=SUBJID
+		subjID name on the covariates dataset
 
-**-f FORMULA, --formula=FORMULA**
-* Formula for covariates to be used, should only include the right hand side of the formula.Example: ~ stai_stai_tr +sex +s(age) +s(age, by=sex)
+	-f FORMULA, --formula=FORMULA
+		Formula for covariates to be used, should only include the right hand side of the formula.
+              DO NOT INCLUDE SPACES IN THE FORMULA
+              Example: ~ stai_stai_tr+sex+s(age)+s(age,by=sex)
 
-**-n NUMBERCORES, --numbercores=NUMBERCORES**
-* Number of cores to be used, default is 10
+	-r RANDOM, --random=RANDOM
+		Formula for random effects to be used, should only include the right hand side of the formula.
+              Example: ~(1|bblid)
+
+	-n NUMBERCORES, --numbercores=NUMBERCORES
+		Number of cores to be used, default is 10
+
+	-h, --help
+		Show this help message and exit
 
 ### Sample Call
 
