@@ -14,8 +14,8 @@ Options:
 	-o OUTPUT, --output=OUTPUT
 	Full path to output directory
 
-	-p IMAGEPATHS, --imagepaths=IMAGEPATHS
-	Name of the variable in the covariate file.
+        -p IMAGEPATHS, --imagepaths=IMAGEPATHS
+        Name of the variable in the covariate file.
         Must  contains the path to the images to be analyzed
 
 	-m MASK, --mask=MASK
