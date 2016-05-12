@@ -15,7 +15,8 @@ Options:
 		Full path to output directory
 
 	-p IMAGEPATHS, --imagepaths=IMAGEPATHS
-		Name of the variable in the covariate file that contains the path to the images to be analyzed
+		Name of the variable in the covariate file.
+                Must  contains the path to the images to be analyzed
 
 	-m MASK, --mask=MASK
 		Name of mask to be used. Should be located on the input directory
@@ -30,12 +31,14 @@ Options:
 		subjID name on the covariates dataset
 
 	-f FORMULA, --formula=FORMULA
-		Formula for covariates to be used, should only include the right hand side of the formula.
-              DO NOT INCLUDE SPACES IN THE FORMULA
-              Example: ~ stai_stai_tr+sex+s(age)+s(age,by=sex)
+		Formula for covariates to be used
+                Should only include the right hand side of the formula.
+                DO NOT INCLUDE SPACES IN THE FORMULA
+                Example: ~ stai_stai_tr+sex+s(age)+s(age,by=sex)
 
 	-r RANDOM, --random=RANDOM
-		Formula for random effects to be used, should only include the right hand side of the formula.
+	      Formula for random effects to be used. 
+              Should only include the right hand side of the formula.
               Example: ~(1|bblid)
 
 	-n NUMBERCORES, --numbercores=NUMBERCORES
