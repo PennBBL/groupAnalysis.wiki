@@ -7,16 +7,17 @@ This wiki expands on the use of the gamm4 voxelwise wrapper. This script is able
 The script requires the following flags in order to run. You must include all of them in order to run the script
 
 Options:
-	-c COVARIATES, --covariates=COVARIATES
-	Full path to RDS covariate file.  
-        Please include bblid and scanid in this file as a column each
+
+    -c COVARIATES, --covariates=COVARIATES
+    Full path to RDS covariate file.  
+    Please include bblid and scanid in this file as a column each
 
 	-o OUTPUT, --output=OUTPUT
 	Full path to output directory
-
-        -p IMAGEPATHS, --imagepaths=IMAGEPATHS
-        Name of the variable in the covariate file.
-        Must  contains the path to the images to be analyzed
+    
+    -p IMAGEPATHS, --imagepaths=IMAGEPATHS
+    Name of the variable in the covariate file.
+    Must  contains the path to the images to be analyzed
 
 	-m MASK, --mask=MASK
 	Name of mask to be used. Should be located on the input directory
@@ -32,14 +33,14 @@ Options:
 
 	-f FORMULA, --formula=FORMULA
 	Formula for covariates to be used
-        Should only include the right hand side of the formula.
-        DO NOT INCLUDE SPACES IN THE FORMULA
-        Example: ~ stai_stai_tr+sex+s(age)+s(age,by=sex)
+    Should only include the right hand side of the formula.
+    DO NOT INCLUDE SPACES IN THE FORMULA
+    Example: ~ stai_stai_tr+sex+s(age)+s(age,by=sex)
 
 	-r RANDOM, --random=RANDOM
 	Formula for random effects to be used. 
-        Should only include the right hand side of the formula.
-        Example: ~(1|bblid)
+    Should only include the right hand side of the formula.
+    Example: ~(1|bblid)
 
 	-n NUMBERCORES, --numbercores=NUMBERCORES
 	Number of cores to be used, default is 10
@@ -49,21 +50,21 @@ Options:
 
 ### Sample Call
 
-This is the sample call for chead. 
-
-    cov="/home/agarza/STAI_CBF_Voxelwise/input/final_voxelwise_cbf_stai_longitudinal.Rds"
-    in="/home/agarza/STAI_CBF_Voxelwise/input"
-    out="/home/agarza/STAI_CBF_Voxelwise/output"
-    outs="fourth_test_script"
-    covariates="~stai_stai_tr+sex+s(age)+s(age,by=sex)"
-    imageName="allgolongitudinalcbf_4mm.nii.gz"
-    imageIds="go_longitudinal_final_paths.csv"
-    mask="n404_longitudinal_cbf_gm_mask_final2.nii.gz"
+This is the sample call for chead:  
     
-    logfile="/home/agarza/logs"
-    errfile="/home/agarza/logs"
+    subjDataName="/home/agarza/voxelWise/testScript/n404_longitudinal_dataset_asl_chead.rds"
+    OutDirRoot="/home/agarza/voxelWise/testScript/"
+    namePaths="asl.paths"
+    maskName="/home/agarza/masks/pnc_template_brain_2mm_MASK_ROI76.nii.gz"
+    smooth=0
+    inclusionName="categorical.include"
+    subjID="bblid"
+    covsFormula="~dx+sex+s(age)+s(age,by=sex)"
+    randomFormula="~(1|bblid)"
+    ncores=10
+    logfile="/home/agarza/voxelWise/testScript/n230_asl.paths_categorical.include_smooth0/logs"
+    errfile="/home/agarza/voxelWise/testScript/n230_asl.paths_categorical.include_smooth0/logs"
     
-    
-    qsub -V -S /share/apps/R/R-3.1.1/bin/Rscript -cwd -o ${logfile} -e ${errfile} -binding linear:10 -pe unihost 10 /home/agarza/gamm4_voxelwise.R -c $cov -i $in -o $out -s $outs -a $imageName -d $imageIds -m $mask -f $covariates -n 10
+   qsub -V -S /share/apps/R/R-3.1.1/bin/Rscript -cwd -o ${logfile} -e ${errfile} -binding linear:10 -pe unihost 10 -l h_vmem=6.5G,s_vmem=6.0G /home/agarza/scripts/voxelWise/gamm4_voxelwise.R -c $subjDataName -o $OutDirRoot -p $namePaths -m $maskName -i $inclusionName -u $subjID -f $covsFormula -r $randomFormula -n 10 -s 0
 
 To expand on the last command, this is the command required to submit to the grid and take advantage of the multicore functionality of the script. You must edit the flags -n -binding and -pe depending on the number of cores you want, the default here is 10 and this is the recommended amount. The maximum cores you can used on chead is 16. More information on running jobs using multiple cores on the CFN wiki [here](https://cfn.upenn.edu/computing/wiki/doku.php?id=using_ogs_sge).
