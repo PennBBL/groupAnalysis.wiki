@@ -8,44 +8,44 @@ The script requires the following flags in order to run. You must include all of
 
 Options:
 	-c COVARIATES, --covariates=COVARIATES
-		Full path to RDS covariate file.  
-              Please include bblid and scanid in this file as a column each
+	Full path to RDS covariate file.  
+        Please include bblid and scanid in this file as a column each
 
 	-o OUTPUT, --output=OUTPUT
-		Full path to output directory
+	Full path to output directory
 
 	-p IMAGEPATHS, --imagepaths=IMAGEPATHS
-		Name of the variable in the covariate file.
-                Must  contains the path to the images to be analyzed
+	Name of the variable in the covariate file.
+        Must  contains the path to the images to be analyzed
 
 	-m MASK, --mask=MASK
-		Name of mask to be used. Should be located on the input directory
+	Name of mask to be used. Should be located on the input directory
 
 	-s SMOOTHING, --smoothing=SMOOTHING
-		The smoothing required for the fourd image. Default is NA
+	The smoothing required for the fourd image. Default is NA
 
 	-i INCLUSION, --inclusion=INCLUSION
-		Inclusion variable on dataset. By default 1 should mean include
+	Inclusion variable on dataset. By default 1 should mean include
 
 	-u SUBJID, --subjId=SUBJID
-		subjID name on the covariates dataset
+	subjID name on the covariates dataset
 
 	-f FORMULA, --formula=FORMULA
-		Formula for covariates to be used
-                Should only include the right hand side of the formula.
-                DO NOT INCLUDE SPACES IN THE FORMULA
-                Example: ~ stai_stai_tr+sex+s(age)+s(age,by=sex)
+	Formula for covariates to be used
+        Should only include the right hand side of the formula.
+        DO NOT INCLUDE SPACES IN THE FORMULA
+        Example: ~ stai_stai_tr+sex+s(age)+s(age,by=sex)
 
 	-r RANDOM, --random=RANDOM
-	      Formula for random effects to be used. 
-              Should only include the right hand side of the formula.
-              Example: ~(1|bblid)
+	Formula for random effects to be used. 
+        Should only include the right hand side of the formula.
+        Example: ~(1|bblid)
 
 	-n NUMBERCORES, --numbercores=NUMBERCORES
-		Number of cores to be used, default is 10
+	Number of cores to be used, default is 10
 
 	-h, --help
-		Show this help message and exit
+	Show this help message and exit
 
 ### Sample Call
 
