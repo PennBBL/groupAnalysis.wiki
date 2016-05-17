@@ -17,16 +17,16 @@ Options:
     
     -p IMAGEPATHS, --imagepaths=IMAGEPATHS
     Name of the variable in the covariate file.
-    Must  contains the path to the images to be analyzed
+    Must  contains the path to the images to be analyzed. 
 
 	-m MASK, --mask=MASK
-	Name of mask to be used. Should be located on the input directory
+	Full path to the mask to be used 
 
 	-s SMOOTHING, --smoothing=SMOOTHING
-	The smoothing required for the fourd image. Default is NA
+	The smoothing in sigmas required for the fourd image. Default is NA
 
 	-i INCLUSION, --inclusion=INCLUSION
-	Inclusion variable on dataset. By default 1 should mean include
+	Name of inclusion variable on dataset. By default 1 should mean include
 
 	-u SUBJID, --subjId=SUBJID
 	subjID name on the covariates dataset
@@ -65,7 +65,7 @@ This is the sample call for chead:
     logfile="/home/agarza/voxelWise/testScript/n230_asl.paths_categorical.include_smooth0/logs"
     errfile="/home/agarza/voxelWise/testScript/n230_asl.paths_categorical.include_smooth0/logs"
     
-**qsub -V -S /share/apps/R/R-3.1.1/bin/Rscript -cwd -o ${logfile} -e ${errfile} -binding linear:10 -pe unihost 10 -l h_vmem=6.5G,s_vmem=6.0G /home/agarza/scripts/voxelWise/gamm4_voxelwise.R -c $subjDataName -o $OutDirRoot -p $namePaths -m $maskName -i $inclusionName -u $subjID -f $covsFormula -r $randomFormula -n 10 -s 0**
+**qsub -V -S /share/apps/R/R-3.1.1/bin/Rscript -cwd -o ${logfile} -e ${errfile} -binding linear:10 -pe unihost 10 -l h_vmem=6.5G,s_vmem=6.0G /data/joy/BBL/applications/groupAnalysis/gamm4_voxelwise.R -c $subjDataName -o $OutDirRoot -p $namePaths -m $maskName -i $inclusionName -u $subjID -f $covsFormula -r $randomFormula -n 10 -s 0**
 
 To expand on the last command, this is the command required to submit to the grid and take advantage of the multicore functionality of the script. You must edit the flags -n -binding and -pe depending on the number of cores you want, the default here is 10 and this is the recommended amount. The maximum cores you can used on chead is 16. More information on running jobs using multiple cores on the CFN wiki [here](https://cfn.upenn.edu/computing/wiki/doku.php?id=using_ogs_sge).
 
