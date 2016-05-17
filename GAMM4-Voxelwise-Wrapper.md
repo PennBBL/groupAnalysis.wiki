@@ -52,20 +52,20 @@ Options:
 
 This is the sample call for chead:  
     
-    subjDataName="/home/agarza/voxelWise/testScript/n404_longitudinal_dataset_asl_chead.rds"
-    OutDirRoot="/home/agarza/voxelWise/testScript/"
-    namePaths="asl.paths"
+    subjDataName="/data/joy/BBL/studies/exampleData/groupAnalysis/testScript/n404_longitudinal_dataset_asl_chead.rds"
+    OutDirRoot="/data/joy/BBL/studies/exampleData/groupAnalysis/testScript"
+    namePaths="asl_paths"
     maskName="/home/agarza/masks/pnc_template_brain_2mm_MASK_ROI76.nii.gz"
     smooth=0
-    inclusionName="categorical.include"
+    inclusionName="categorical_include"
     subjID="bblid"
-    covsFormula="~dx+sex+s(age)+s(age,by=sex)"
+    covsFormula="~dx+sex+s(age)"
     randomFormula="~(1|bblid)"
     ncores=10
-    logfile="/home/agarza/voxelWise/testScript/n230_asl.paths_categorical.include_smooth0/logs"
-    errfile="/home/agarza/voxelWise/testScript/n230_asl.paths_categorical.include_smooth0/logs"
-    
-**qsub -V -S /share/apps/R/R-3.1.1/bin/Rscript -cwd -o ${logfile} -e ${errfile} -binding linear:10 -pe unihost 10 -l h_vmem=6.5G,s_vmem=6.0G /data/joy/BBL/applications/groupAnalysis/gamm4_voxelwise.R -c $subjDataName -o $OutDirRoot -p $namePaths -m $maskName -i $inclusionName -u $subjID -f $covsFormula -r $randomFormula -n 10 -s 0**
+    logfile="/data/joy/BBL/studies/exampleData/groupAnalysis/testScript/n230_asl.paths_categorical.include_smooth0/logs"
+    errfile="/data/joy/BBL/studies/exampleData/groupAnalysis/testScript/n230_asl.paths_categorical.include_smooth0/logs"
+
+**qsub -V -S /share/apps/R/R-3.1.1/bin/Rscript -cwd -o ${logfile} -e ${errfile} -binding linear:10 -pe unihost 10 -l h_vmem=6.5G,s_vmem=6.0G /data/joy/BBL/applications/groupAnalysis/gamm4_voxelwise.R -c $subjDataName -o $OutDirRoot -p $namePaths -m $maskName -i $inclusionName -u $subjID -f $covsFormula -r $randomFormula -n 10 -s 0**
 
 To expand on the last command, this is the command required to submit to the grid and take advantage of the multicore functionality of the script. You must edit the flags -n -binding and -pe depending on the number of cores you want, the default here is 10 and this is the recommended amount. The maximum cores you can used on chead is 16. More information on running jobs using multiple cores on the CFN wiki [here](https://cfn.upenn.edu/computing/wiki/doku.php?id=using_ogs_sge).
 
@@ -73,7 +73,7 @@ You must also edit v_mem and s_vmem based on the amount of memory you need for y
 
 ### Output
 
-The script outputs a first level folder that is named in the following way: n{number of observations}_{name of paths}_{inclusion criterion}_smooth{smoothing number}. For the example call the first level directory is called n230_asl.paths_categorical.include_smooth0. 
+The script outputs a first level folder that is named in the following way: n{number of observations}_{name of paths}_{inclusion criterion}_smooth{smoothing number}. For the example call the first level directory is called n230_asl_paths_categorical_include_smooth0. 
 
 Inside the first level directory you will find a CSV with the paths that were used to create the 4d image. A list of subject ids for cross-reference. You will also include the 4d image and the mask used for the analysis. Inside this first level directory there will be a logs directory as well as a second directory named using the type of model you are running and the actual formula for the model. For example for the following call our directory is called "n230gamm_Cov_dx_sex_sage_sagebysex_Random_1bblid".
 
