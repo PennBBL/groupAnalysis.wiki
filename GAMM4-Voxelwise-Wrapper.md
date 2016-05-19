@@ -62,8 +62,8 @@ This is the sample call for chead:
     covsFormula="~dx+sex+s(age)"
     randomFormula="~(1|bblid)"
     ncores=10
-    logfile="/data/joy/BBL/studies/exampleData/groupAnalysis/testScript/n230_asl.paths_categorical.include_smooth0/logs"
-    errfile="/data/joy/BBL/studies/exampleData/groupAnalysis/testScript/n230_asl.paths_categorical.include_smooth0/logs"
+    logfile="/data/joy/BBL/studies/exampleData/groupAnalysis/testScript/n230_asl_paths_categorical_include_smooth0/logs"
+    errfile="/data/joy/BBL/studies/exampleData/groupAnalysis/testScript/n230_asl_paths_categorical_include_smooth0/logs"
 
 **qsub -V -S /share/apps/R/R-3.1.1/bin/Rscript -cwd -o ${logfile} -e ${errfile} -binding linear:10 -pe unihost 10 -l h_vmem=6.5G,s_vmem=6.0G /data/joy/BBL/applications/groupAnalysis/gamm4_voxelwise.R -c $subjDataName -o $OutDirRoot -p $namePaths -m $maskName -i $inclusionName -u $subjID -f $covsFormula -r $randomFormula -n 10 -s 0**
 
