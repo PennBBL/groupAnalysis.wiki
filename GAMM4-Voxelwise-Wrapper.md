@@ -84,7 +84,8 @@ Inside this second level directory you will find p-maps, t-maps, and z-maps for 
 This section includes the example directory contents from the above call.
 
     [agarza@chead testScript]$ ls n230_asl_paths_categorical_include_smooth0/
-    asl_paths.csv  bblid.csv  fourd.nii.gz  logs  mask.nii.gz  n230gamm_Cov_dx_sex_sage_Random_1bblid
+    asl_paths.csv  bblid.csv  fourd.nii.gz  logs  
+    mask.nii.gz  n230gamm_Cov_dx_sex_sage_Random_1bblid
 
 The first level includes a csv with the paths used to create the 4d image, a csv with the subject ids in the same order as the paths, the 4d image, a copy of the mask, a logs folder as well as a model-specific folder named using the covariates included in the model.
 
