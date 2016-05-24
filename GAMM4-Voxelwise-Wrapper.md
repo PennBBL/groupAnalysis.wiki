@@ -89,9 +89,10 @@ This section includes the example directory contents from the above call.
 
 The first level includes a csv with the paths used to create the 4d image, a csv with the subject ids in the same order as the paths, the 4d image, a copy of the mask, a logs folder as well as a model-specific folder named using the covariates included in the model.
 
-    [agarza@chead n230_asl_paths_categorical_include_smooth0]$ ls n230gamm_Cov_dx_sex_sage_Random_1bblid/
-    gamm4P_dxTDTD.nii.gz     gamm4P_sage.nii.gz   gamm4T_dxTDTD.nii.gz     gamm4T_sex.L.nii.gz   gamm4Z_Intercept.nii.gz
-    gamm4Z_sex.L.nii.gz gamm4P_Intercept.nii.gz  gamm4P_sex.L.nii.gz  gamm4T_Intercept.nii.gz  gamm4Z_dxTDTD.nii.gz
-    gamm4Z_sage.nii.gz       logs.txt
+    [agarza@chead ]$ ls n230gamm_Cov_dx_sex_sage_Random_1bblid/
+    gamm4P_dxTDTD.nii.gz     gamm4P_sage.nii.gz   gamm4T_dxTDTD.nii.gz     
+    gamm4T_sex.L.nii.gz   gamm4Z_Intercept.nii.gz gamm4Z_sex.L.nii.gz 
+    gamm4P_Intercept.nii.gz  gamm4P_sex.L.nii.gz  gamm4T_Intercept.nii.gz  
+    gamm4Z_dxTDTD.nii.gz gamm4Z_sage.nii.gz       logs.txt
 
 The second level directory, or model specific directory, includes a maps for each covariates in the model. All fixed effects have a p-map, t-map and z-map, while splines have a p-map and a z-map. There is also a text file that includes the arguments you passed via the command line. 
