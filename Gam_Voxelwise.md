@@ -66,6 +66,8 @@ To expand on the last command, this is the command required to submit to the gri
 
 You must also edit v_mem and s_vmem based on the amount of memory you need for your analysis. The flags after the call to the script are all passed to the script and you should reference to the help menu from the script. 
 
+You must update N according to the number of cores you want in the -binding linear:N -pe unihost N and -n N arguments in the call.
+
 ### Output
 
 The script outputs a first level folder that is named in the following way: n{number of observations}_{name of paths}_{inclusion criterion}_smooth{smoothing number}. For the example call the first level directory is called n230_asl_paths_categorical_include_smooth0. 
