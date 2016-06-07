@@ -96,3 +96,12 @@ The first level includes a csv with the paths used to create the 4d image, a csv
     gamm4Z_dxTDTD.nii.gz gamm4Z_sage.nii.gz       logs.txt
 
 The second level directory, or model specific directory, includes a maps for each covariates in the model. All fixed effects have a p-map, t-map and z-map, while splines have a p-map and a z-map. There is also a text file that includes the arguments you passed via the command line. 
+
+### Alternative way of running script using qlogin
+
+In order to run the script using qlogin you can just follow the next steps:
+
+Note: the maximum number of cores you can run the script using qlogin is 5.
+
+    qloginp5 -l h_vmem=30.5G,s_vmem=30G 
+    Rscript /data/joy/BBL/applications/groupAnalysis/gamm4_voxelwise.R -args $$$$
