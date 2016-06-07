@@ -101,4 +101,4 @@ In order to run the script using qlogin you can just follow the next steps:
 Note: the maximum number of cores you can run the script using qlogin is 5.
 
     qloginp5 -l h_vmem=30.5G,s_vmem=30G 
-    Rscript /data/joy/BBL/applications/groupAnalysis/gam_voxelwise.R -args $$$$
+    Rscript /data/joy/BBL/applications/groupAnalysis/gam_voxelwise.R -c $subjDataName -o $OutDirRoot -p $namePaths -m $maskName -i $inclusionName -u $subjID -f $covsFormula -n 5 -s 0
