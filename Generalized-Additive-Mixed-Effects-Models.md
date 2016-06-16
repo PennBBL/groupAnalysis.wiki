@@ -20,7 +20,7 @@ The biggest difference between using gam and gamm4 is that you have to specify t
     m    <- as.formula(paste(var.name, covariates, sep=""))
     gam1 <- gamm4(m, data=data.analysis, random = ~ (1|bblid))
 
-While this might seem like a weird and tedious way of declaring and constructing our formula, these lines can proof incredibly useful when running a regression across several dependent variables (i.e. ROI analysis). With this code, we could loop through each ROI save the name and declare a formula for each one. While this might seem counterproductive, just changing our dependent variable in the gamm4 function does not work and the function will break. 
+While this might seem like a weird and tedious way of declaring and constructing our formula, these lines can prove incredibly useful when running a regression across several dependent variables (i.e. ROI analysis). With this code, we could loop through each ROI save the name and declare a formula for each one. While this might seem counterproductive, just changing our dependent variable in the gamm4 function does not work and the function will break. 
 
 ## Plotting gamm4 models using ggplot2 
 
